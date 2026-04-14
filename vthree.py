@@ -668,6 +668,7 @@ def build_feature_table():
 # 9. MULTI-SEASON LOOP
 # =========================================================
 SEASON_CONFIGS = {
+    "2015-16": {"start": "10/27/2015", "cutoff": "02/11/2016", "recent": "01/01/2016", "bbref_year": 2016},
     "2016-17": {"start": "10/25/2016", "cutoff": "02/16/2017", "recent": "01/01/2017", "bbref_year": 2017},
     "2017-18": {"start": "10/17/2017", "cutoff": "02/01/2018", "recent": "01/01/2018", "bbref_year": 2018},
     "2018-19": {"start": "10/16/2018", "cutoff": "01/31/2019", "recent": "01/01/2019", "bbref_year": 2019},
@@ -737,8 +738,18 @@ def build_multi_season(seasons=None):
 # RUN
 # =========================================================
 if __name__ == "__main__":
-    # Single season:
-    df = build_multi_season(["2024-25"])
+    df = build_multi_season([
+        "2015-16",
+        "2016-17",
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25",
+    ])
 
     print("\nPreview:")
     print(df.head())
